@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>پردا · دستیار پردا</title>
+<!-- S-AI-02 is gone (2026-12-15, owner pick «Q1» in shots/voice-popup/compare2.html): the assistant chat is a big popup on the home
+     page with ONE continuous conversation (s-home-01 + ai/chat-popup.js). This page only forwards old links:
+     ?q=<text> → s-home-01.html?chat=1&q=<text> (sent in the popup) · ?rec=1 / ?demo=recording → ?chat=rec · anything else → ?chat=1.
+     The prototype's mode params (stage, theme, glass, shot, mini) travel along. -->
+<script>
+(function () {
+  var p = new URLSearchParams(location.search), rec = p.get('rec') || p.get('demo') === 'recording';
+  ['new', 'rec', 'id', 'demo', 'sheet', 'fail', 'vn', 'vt', 'from', 'state', 'auto', 'said'].forEach(function (k) { p.delete(k); });
+  p.set('chat', rec ? 'rec' : '1');
+  location.replace('s-home-01.html?' + p.toString());
+})();
+</script>
+<style>.proto-bar{display:none!important}</style>
+</head>
+<body style="font-family:Tahoma,sans-serif;padding:24px"><a href="s-home-01.html?chat=1">دستیار پردا</a></body>
+</html>

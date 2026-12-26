@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>پردا · ثبت‌نام فروشنده</title>
+<link rel="stylesheet" href="../fonts.css?v=202612270037">
+<link rel="stylesheet" href="../tokens.css?v=202612270037"><link rel="stylesheet" href="../components.css?v=202612270037">
+<script src="../app.js?v=202612270037"></script>
+<style>.proto-bar{display:none!important}</style>
+</head>
+<!-- S-AUTH-03 · ثبت‌نام فروشنده (shown only for a new mobile number, after the code; absorbs Parda's S-19 «فروشگاهتان را معرفی کنید»).
+     2026-12-14 (owner decision 6): the short description is asked here like real Parda (buyer sees it on the buy page). Finishing
+     sign-up = facts account + shop done, every other fact reset (PD.seller.signup): a fresh seller whose maze step is «اتصال پیج».
+     states: main = empty (default) · filled (?state=filled) · error = invalid name/shop (?state=error)
+     Flow/layout: Directam register form 19/19b/19c in the same auth column as S-AUTH-02 (back to the login entry).
+     Copy: Parda S-08/S-19 in Parda's own wording.
+     ?from=hamsalam (2026-12-16, import-hamsalam): carried from S-AUTH-02; after sign-up → s-sync-02.html?state=ok&from=hamsalam (not S-START-01). -->
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="icon-btn" href="s-auth-01.html" aria-label="بازگشت به ورود"><span><i data-i="back" class="ic-20"></i></span></a>
+    <span class="grow"></span>
+  </header>
+  <main class="auth" style="padding-top:0">
+    <div class="auth-brand" aria-hidden="true">
+      <div class="logo-tile">
+        <svg viewBox="0 0 64 64" width="36" height="36"><g transform="translate(-0.627,-6.235) scale(1.01961)"><path d="M12,19 Q12,45 32,45" fill="none" stroke="#6D28D9" stroke-width="11" stroke-linecap="round"/><path d="M52,19 Q52,45 32,45" fill="none" stroke="#A78BFA" stroke-width="11" stroke-linecap="round"/><circle cx="22" cy="56" r="3.1" fill="#6D28D9"/><circle cx="42" cy="56" r="3.1" fill="#A78BFA"/><circle cx="32" cy="56" r="5.6" fill="#fff"/><path d="M29.65,56.11 L31.44,57.90 L34.58,53.98" fill="none" stroke="#16A34A" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+      </div>
+      <b>پردا</b>
+    </div>
+
+    <form class="stack" style="gap:var(--pd-s4)" id="f" novalidate>
+      <h1>ثبت‌نام فروشنده</h1>
+      <p class="sub">فروشگاهت رو معرفی کن.</p>
+      <div>
+        <label class="field" id="fld1"><span>نام و نام خانوادگی</span>
+          <input id="name" autocomplete="name" aria-describedby="msg1">
+        </label>
+        <p class="field-msg" id="msg1" role="alert" hidden><i data-i="warn" class="ic-16"></i><span>اسم نباید شمارهٔ موبایل، کلمهٔ «پشتیبان» یا نشانه‌هایی مثل ✓ داشته باشه.</span></p>
+      </div>
+      <div>
+        <label class="field" id="fld2"><span>نام فروشگاه</span>
+          <input id="shop" aria-describedby="msg2">
+        </label>
+        <p class="field-hint">همون اسمی که توی اینستاگرام باهاش می‌شناسنت.</p>
+        <p class="field-msg" id="msg2" role="alert" hidden><i data-i="warn" class="ic-16"></i><span>اسم فروشگاه باید دست‌کم ۲ حرف باشه.</span></p>
+      </div>
+      <div>
+        <label class="field" id="fld3"><span>معرفی کوتاه فروشگاه</span>
+          <textarea id="about" rows="3" aria-describedby="msg3"></textarea>
+        </label>
+        <p class="field-hint">توی یکی دو جمله بگو چی می‌فروشی. خریدار این رو بالای صفحهٔ خرید می‌بینه.</p>
+        <p class="field-msg" id="msg3" role="alert" hidden><i data-i="warn" class="ic-16"></i><span>یه جمله دربارهٔ چیزی که می‌فروشی بنویس.</span></p>
+      </div>
+      <button class="btn btn-primary" id="go" type="submit">ثبت‌نام<span class="disc"><i data-i="chev"></i></span></button>
+      <p class="foot">با ثبت‌نام، <a href="https://hiparda.com/terms" target="_blank" rel="noopener">شرایط استفاده از پردا</a> رو می‌پذیری.</p>
+    </form>
+  </main>
+</div>
+<script>
+document.addEventListener('pd-ready', function () {
+  var f = document.getElementById('f'); if (!f) return;
+  // Q41: Back onto a finished sign-up (seller already signed up) goes on to the panel instead of a form that would reset the seller
+  var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+  if (nav.type === 'back_forward' && !PD.q.get('state') && PD.seller.info() && PD.flag('seller')) { location.replace(PD.keep('s-home-01.html')); return; }
+  var name = document.getElementById('name'), shop = document.getElementById('shop'),
+    fld1 = document.getElementById('fld1'), msg1 = document.getElementById('msg1'),
+    fld2 = document.getElementById('fld2'), msg2 = document.getElementById('msg2'), go = document.getElementById('go');
+  var badName = function (v) { return !v.trim() || /[0-9۰-۹]/.test(v) || v.indexOf('پشتیبان') > -1 || v.indexOf('✓') > -1; };
+  var badShop = function (v) { return v.trim().length < 2; };
+  var about = document.getElementById('about'), fld3 = document.getElementById('fld3'), msg3 = document.getElementById('msg3');
+  var badAbout = function (v) { return v.trim().length < 5; };
+  function err3(on) { fld3.classList.toggle('err', on); msg3.hidden = !on; about.setAttribute('aria-invalid', on); }
+  about.addEventListener('input', function () { if (!msg3.hidden) err3(false); });
+  function err1(on) { fld1.classList.toggle('err', on); msg1.hidden = !on; name.setAttribute('aria-invalid', on); }
+  function err2(on) { fld2.classList.toggle('err', on); msg2.hidden = !on; shop.setAttribute('aria-invalid', on); }
+  name.addEventListener('input', function () { if (!msg1.hidden) err1(false); });   // errors clear when the user types
+  // 2026-12-18 final review (#16): a draft of the three fields for this tab, so a reload does not wipe them (cleared on sign-up)
+  var DK = 'pd-signup-draft', keepD = function () { try { sessionStorage.setItem(DK, JSON.stringify({ name: name.value, shop: shop.value, about: about.value })); } catch (x) {} };
+  [name, shop, about].forEach(function (el) { el.addEventListener('input', keepD); });
+  if (!PD.q.get('state')) { try { var dr = JSON.parse(sessionStorage.getItem(DK) || 'null'); if (dr) { name.value = dr.name || ''; shop.value = dr.shop || ''; about.value = dr.about || ''; } } catch (x) {} }
+  shop.addEventListener('input', function () { if (!msg2.hidden) err2(false); });
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var b1 = badName(name.value), b2 = badShop(shop.value), b3 = badAbout(about.value);
+    if (b1) err1(true); if (b2) err2(true); if (b3) err3(true);
+    if (b1 || b2 || b3) { (b1 ? name : b2 ? shop : about).focus(); return; }
+    go.classList.add('is-loading');   // shared pattern: loading inside the button
+    PD.seller.signup({ name: name.value.trim(), shop: shop.value.trim(), about: about.value.trim() });   // fresh seller: account + shop done
+    try { sessionStorage.removeItem('pd-signup-draft'); } catch (x) {}   // 2026-12-18 final review (#16)
+    // import-hamsalam (2026-12-16): a new number that came to finish a Hamsalam connection goes back to S-SYNC-02
+    var next = PD.q.get('from') === 'hamsalam' ? 's-sync-02.html?state=ok&from=hamsalam' : 's-start-01.html';
+    setTimeout(function () { location.replace(PD.keep(next)); }, 900);   // Q41: the finished form does not stay in history
+  });
+  if (PD.state === 'filled') { name.value = 'سارا محمدی'; shop.value = 'طلق پرس ثابت'; about.value = 'کیف و شال دست‌دوز، ارسال به سراسر ایران'; }
+  if (PD.state === 'error') { name.value = 'سارا ✓'; shop.value = 'ب'; err1(true); err2(true); err3(true); }
+});
+</script>
+</body>
+</html>
