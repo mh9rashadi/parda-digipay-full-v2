@@ -413,5 +413,5 @@ if(o.code==='SC-4T9XBN' && localStorage.getItem('dp-paid')){
   $('cn-go').addEventListener('click', function () { var b = this, rs = document.querySelector('#cn-reasons .chip.on'); b.classList.add('is-loading'); setTimeout(function () { location.replace(PD.keep('s-orders-02.html?state=cancelled&o=' + (PD.q.get('o') || st) + (rs ? '&r=' + encodeURIComponent(rs.textContent.trim()) : '') + '&toast=' + encodeURIComponent('سفارش لغو شد.'))); }, 900); });   // 2026-12-18 final review (#19): keeps the cancelled order (o=) and its reason (r=)   // 2026-12-18 chrome test: replace (Back never shows the order as not cancelled)
 });
 </script>
-</body>
+<link rel="stylesheet" href="../../demo-menu.css?v=1"><script src="../../demo-menu.js?v=1"></script></body>
 </html>

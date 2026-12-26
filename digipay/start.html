@@ -16,4 +16,4 @@ else{
  const target=start==='branches'?'digipay.html?flow=merchant&kind=yes':start==='gateway'?'digipay.html?flow=buyer':start==='settings'?'s-account-05.html':start==='order'?'s-orders-02.html':['yes','no','web','pending'].includes(start)?'s-digipay-01.html?state='+start:'checkout.html?state='+start;
  location.replace('screens/'+target);
 }
-</script></html>
+</script><link rel="stylesheet" href="../demo-menu.css?v=1"><script src="../demo-menu.js?v=1"></script></html>

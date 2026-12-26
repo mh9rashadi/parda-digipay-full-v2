@@ -101,5 +101,5 @@ el('title').textContent=title;el('scenario').innerHTML=keys.map(k=>'<option>'+k+
 el('flow').innerHTML=paths[keys[j]].split(' ').map((s,k)=>{let [a,b,c]=steps[s].split('|');return '<article class="'+(a.startsWith('@')?'out':'')+'"><i>'+fa(k+1)+'</i><small>'+a.replace('@','')+'</small><h3>'+b+'</h3><p>'+c+'</p></article>'}).join('');
 el('note').textContent=note;el('count').textContent=fa(keys.length)+' سناریو در این بخش';let n=(i+1)%routes.length;el('next').textContent=routes[n][0]+' ←';el('next').onclick=()=>{show(n);el('tabs').scrollIntoView()};history.replaceState(null,'','#'+i+'-'+j)}
 let [i,j]=location.hash.slice(1).split('-').map(Number);if(!routes[i]||!Object.keys(routes[i][2])[j])i=j=0;show(i,j)
-</script></html>
+</script><link rel="stylesheet" href="../demo-menu.css?v=1"><script src="../demo-menu.js?v=1"></script></html>
 
