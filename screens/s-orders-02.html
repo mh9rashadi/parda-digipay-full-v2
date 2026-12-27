@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>پردا · جزئیات سفارش</title>
-<link rel="stylesheet" href="../fonts.css?v=202612271217">
-<link rel="stylesheet" href="../tokens.css?v=202612271217"><link rel="stylesheet" href="../components.css?v=202612271217">
-<script src="../app.js?v=202612271217"></script>
+<link rel="stylesheet" href="../fonts.css?v=202612271233">
+<link rel="stylesheet" href="../tokens.css?v=202612271233"><link rel="stylesheet" href="../components.css?v=202612271233">
+<script src="../app.js?v=202612271233"></script>
 <script>if (PD.q.get('o') === 'first' && !PD.q.get('state') && PD.seller.has('ship')) PD.state = 'shipped';   // 2026-12-15 tour QA (T10): the first order after its shipping was registered
 if (PD.state === 'address') PD.state = 'inst';   // alias: old address-wait links (wallet) open the inst (قسطی) order
 // 2026-12-16 full QA (Q26): ?o=first before the first order arrived = not found (no order yet); in the demo live shop it is the demo's
@@ -407,5 +407,5 @@ document.addEventListener('pd-ready', function () {
   $('cn-go').addEventListener('click', function () { var b = this, rs = document.querySelector('#cn-reasons .chip.on'); b.classList.add('is-loading'); setTimeout(function () { location.replace(PD.keep('s-orders-02.html?state=cancelled&o=' + (PD.q.get('o') || st) + (rs ? '&r=' + encodeURIComponent(rs.textContent.trim()) : '') + '&toast=' + encodeURIComponent('سفارش لغو شد.'))); }, 900); });   // 2026-12-18 final review (#19): keeps the cancelled order (o=) and its reason (r=)   // 2026-12-18 chrome test: replace (Back never shows the order as not cancelled)
 });
 </script>
-<link rel="stylesheet" href="../demo-menu.css?v=202612271217"><script src="../demo-menu.js?v=202612271217"></script></body>
+<link rel="stylesheet" href="../demo-menu.css?v=202612271233"><script src="../demo-menu.js?v=202612271233"></script></body>
 </html>

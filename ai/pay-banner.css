@@ -8,8 +8,11 @@
 html.cp-nb-on .bnr-card{margin-bottom:var(--cp-nb-gap,48px)}
 @media (prefers-reduced-motion:reduce){.bnr-card{transition:none}}
 .bnr-chip{flex:none;width:38px;height:38px;border-radius:var(--pd-r-sm);display:grid;place-items:center;
-  background:#DFF7E4;color:#0F7A38}
+  background:#DFF7E4;color:#0F7A38;overflow:hidden}
 .bnr-chip svg{width:20px;height:20px}
+.bnr-chip--digipay{background:none}
+.bnr-chip--digipay .bnr-logo{width:38px;height:38px;display:block}
+.bnr-chip--torob .bnr-logo{width:26px;height:26px;display:block}
 .bnr-grow{flex:1;min-width:0}
 .bnr-t{font:700 var(--pd-fs-sm)/1.5 var(--pd-font);color:var(--pd-text)}
 .bnr-d{font:400 var(--pd-fs-meta)/1.5 var(--pd-font);color:var(--pd-text-2)}

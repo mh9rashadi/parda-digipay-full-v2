@@ -9,6 +9,8 @@
     {
       id: 'digipay',
       label: 'اعلان دیجی‌پی',
+      logo: '../live-stories/guides/marks/digipay.svg',
+      logoAlt: 'لوگوی دیجی‌پی',
       title: 'دیجی‌پی هم اومده، قسطی بفروش',
       desc: 'خریدار در ۴ قسط می‌پردازد؛ پولت کامل می‌رسد.',
       cta: 'اتصال',
@@ -17,6 +19,8 @@
     {
       id: 'torob',
       label: 'اعلان ترب‌پی',
+      logo: '../live-stories/guides/marks/torobpay.svg',
+      logoAlt: 'لوگوی ترب‌پی',
       title: 'ترب‌پی هم اومده، قسطی بفروش',
       desc: 'خریدار در ۴ قسط می‌پردازد؛ پولت یکجا می‌رسد.',
       cta: 'اتصال',
@@ -47,7 +51,7 @@
     host.dataset.pay = it.id;
     host.innerHTML =
       '<section class="bnr bnr-card" data-pay-id="' + it.id + '" aria-label="' + it.label + '">' +
-        '<span class="bnr-chip" aria-hidden="true">' + PD.svg('spark', 'ic-20') + '</span>' +
+        '<span class="bnr-chip bnr-chip--' + it.id + '"><img class="bnr-logo" src="' + it.logo + '" alt="' + it.logoAlt + '" width="38" height="38"></span>' +
         '<div class="bnr-grow">' +
           '<p class="bnr-t">' + it.title + '</p>' +
           '<p class="bnr-d">' + it.desc + '</p>' +
