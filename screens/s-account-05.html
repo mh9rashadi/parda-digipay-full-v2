@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>پردا · روش‌های پرداخت</title>
-<link rel="stylesheet" href="../fonts.css?v=202612270920">
-<link rel="stylesheet" href="../tokens.css?v=202612270920"><link rel="stylesheet" href="../components.css?v=202612270920">
-<script src="../app.js?v=202612270920"></script>
+<link rel="stylesheet" href="../fonts.css?v=202612270936">
+<link rel="stylesheet" href="../tokens.css?v=202612270936"><link rel="stylesheet" href="../components.css?v=202612270936">
+<script src="../app.js?v=202612270936"></script>
 <script>// Saved connections (pd-seller.torob, pd-seller.digipay) show independently when no explicit ?state= is passed
 if (!PD.q.get('state') && PD.state === 'main' && (PD.seller.get('torob') || {}).st === 'connected') PD.state = 'torob';</script>
 <style>.proto-bar{display:none!important}</style>
@@ -86,18 +86,17 @@ document.addEventListener('pd-ready', function () {
   var $ = function (id) { return document.getElementById(id); };
   var card = $('m-card'), bnpl = $('m-bnpl'), torb = $('m-torob'), digi = $('m-digipay'), save = $('save'), bn = $('bn-alloff');
   if (!card || !save) return;   // loading skeleton
-  // 2026-12-27 owner: ?src=signup = the «روش‌های پرداخت» step of a NEW seller's signup (reached from the OTP, s-auth-02).
-  // Same page; back goes to the code, the dock says «ادامه» and continues the signup (s-auth-03); the DigiPay/TorobPay CTA keeps the step alive.
+  // 2026-12-27 owner: ?src=signup = the «روش‌های پرداخت» chapter of the NEW seller's tour (after Instagram connection;
+  // tours-data.js chapter 'pay'). Dock says «ادامه» and completes the tour step (fact 'pay'); the DigiPay/TorobPay CTA keeps the step alive.
   var signup = PD.q.get('src') === 'signup';
   if (signup) {
-    var back = document.querySelector('.topbar .icon-btn'); if (back) back.href = 's-auth-02.html?as=new';
     save.childNodes[0].nodeValue = 'ادامه';
     // CTAs are already decorated (stage/from) by app.js before pd-ready: append, don't replace
     ['digipay-cta', 'torob-cta'].forEach(function (id) {
       var c = document.getElementById(id) || document.querySelector('a[href^="' + (id === 'digipay-cta' ? 's-digipay-01' : 's-torob-01') + '.html"]');
       if (c) { var h = c.getAttribute('href'); c.setAttribute('href', h + (h.indexOf('?') >= 0 ? '&' : '?') + 'src=signup'); }
     });
-    // «ادامه» continues the signup: the dock is on from the start (no switch has to change first)
+    // «ادامه» is on from the start (no switch has to change first)
     sync = function () { if (bn) bn.hidden = anyOn(); save.disabled = false; };
   }
   if (PD.state === 'alloff') { card.checked = false; bnpl.checked = false; }
@@ -139,11 +138,18 @@ document.addEventListener('pd-ready', function () {
       PD.toast(signup ? 'ذخیره شد؛ ادامهٔ ثبت‌نام…' : 'روش‌های پرداخت ذخیره شد.');
       was = init();
       sync();
-      if (signup) setTimeout(function () { location.href = PD.keep('s-auth-03.html'); }, 650);
+      if (signup) {   // the tour's 'pay' chapter milestone: 'pay' is not a ladder fact (maze stays 6 steps, owner 2026-12-27),
+        // so write the fact directly and fire the same event PD.seller.done() would; the panda tour takes over (done card), without it go home
+        try {
+          PD.seller.set('pay', true);
+          document.dispatchEvent(new CustomEvent('pd:milestone', { detail: { id: 'pay' } }));
+        } catch (e) {}
+        setTimeout(function () { if (!document.querySelector('[class*="tr-"]')) location.href = PD.keep('s-home-01.html'); }, 1200);
+      }
     }, 700);
   });
   sync();
 });
 </script>
-<link rel="stylesheet" href="../demo-menu.css?v=202612270920"><script src="../demo-menu.js?v=202612270920"></script></body>
+<link rel="stylesheet" href="../demo-menu.css?v=202612270936"><script src="../demo-menu.js?v=202612270936"></script></body>
 </html>

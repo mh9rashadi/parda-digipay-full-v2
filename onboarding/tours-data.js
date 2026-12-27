@@ -74,10 +74,25 @@ window.PD_TOURS = { v: 1, chapters: [
         say: 'فیلترشکنت روشنه؟ ادامه رو بزن و با پیج فروشگاهت وارد شو.' }
     ],
     /* 2026-12-16 full QA (Q37): a seller who already made a product goes on to the post step (s-connect-02 turns the button into
-       «گذاشتن کد در اینستاگرام» → s-products-04?one=1) and the card chains the post chapter */
+       «گذاشتن کد در اینستاگرام» → s-products-04?one=1) and the card chains the post chapter
+       2026-12-27 owner: a NEW seller first gets the «روش‌های پرداخت» chapter (DigiPay touchpoint), then the first product */
     done: { page: 's-connect-02', target: '.dock .btn-primary[data-go]', pose: 'cheer',
-      say: function () { return PD.seller.has('product') && !PD.seller.has('post') ? 'پیجت وصل شد! محصولت هم آماده‌ست؛ حالا با همین دکمه کدش رو تو اینستاگرام بذار.' : PD.seller.has('product') ? 'پیجت وصل شد! محصولت هم آماده‌ست؛ با همین دکمه برو سراغش.' : 'پیجت وصل شد! حالا همین دکمه رو بزن تا اولین محصولت رو بسازیم.'; },
-      cta: function () { return PD.seller.has('product') && !PD.seller.has('post') ? { label: 'گذاشتن کد در اینستاگرام', href: 's-products-04.html?one=1', tour: 'post' } : { label: 'افزودن اولین محصول', href: 's-products-01.html', tour: 'product' }; } } },
+      say: function () { return PD.seller.has('product') && !PD.seller.has('post') ? 'پیجت وصل شد! محصولت هم آماده‌ست؛ حالا با همین دکمه کدش رو تو اینستاگرام بذار.' : PD.seller.has('product') ? 'پیجت وصل شد! محصولت هم آماده‌ست؛ با همین دکمه برو سراغش.' : PD.seller.has('pay') ? 'پیجت وصل شد! حالا همین دکمه رو بزن تا اولین محصولت رو بسازیم.' : 'پیجت وصل شد! حالا روش‌های پرداختت رو مرتب کنیم؛ دیجی‌پی رو هم همین‌جا بهت معرفی می‌کنم.'; },
+      cta: function () { return PD.seller.has('product') && !PD.seller.has('post') ? { label: 'گذاشتن کد در اینستاگرام', href: 's-products-04.html?one=1', tour: 'post' } : PD.seller.has('product') ? { label: 'افزودن اولین محصول', href: 's-products-01.html', tour: 'product' } : PD.seller.has('pay') ? { label: 'افزودن اولین محصول', href: 's-products-01.html', tour: 'product' } : { label: 'بریم سراغ روش‌های پرداخت', href: 's-account-05.html?src=signup', tour: 'pay' }; } } },
+
+  /* ---- payments step in the signup tour (owner 2026-12-27: after Instagram connection, before the first product; NOT a maze step) ---- */
+  { id: 'pay', entry: 's-account-05.html?src=signup', title: 'روش‌های پرداخت', milestone: 'pay', stage: ['product'],
+    steps: [
+      { id: 'ways', page: 's-account-05', target: '.app-main .glass.list', pose: 'talk', advance: 'next',
+        say: 'این‌جا روش‌هایی که خریدار باهاش پرداخت می‌کنه رو روشن و خاموش می‌کنی.' },
+      { id: 'dp', page: 's-account-05', target: '#row-digipay', pose: 'talk', advance: 'next',
+        say: 'دیجی‌پی تازه اومده: خریدار قسطی می‌خره و پولت کامل بهت می‌رسه. اگه دیجی‌پی داری همین‌جا وصلش کن؛ الان لازم نیست.' },
+      { id: 'go', page: 's-account-05', target: '#save', pose: 'jump', advance: { milestone: true },
+        say: 'برای ادامهٔ ثبت‌نام این دکمه رو بزن.' }
+    ],
+    done: { page: 's-account-05', target: '#save', pose: 'cheer',
+      say: 'روش‌های پرداختت مرتب شد. هر وقت خواستی دیجی‌پی یا ترب‌پی رو از همین صفحه وصل کن.',
+      cta: { label: 'بریم سراغ اولین محصول', href: 's-products-01.html', tour: 'product' } } },
 
   /* ---- maze step «اولین محصول» ---- */
   /* owner 2026-12-14: starts on the products tab and shows the ways to bring products in; the seller's pick branches the chapter
