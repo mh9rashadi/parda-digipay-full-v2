@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>پردا · نتیجهٔ اتصال</title>
-<link rel="stylesheet" href="../fonts.css?v=202612270936">
-<link rel="stylesheet" href="../tokens.css?v=202612270936"><link rel="stylesheet" href="../components.css?v=202612270936">
-<script src="../app.js?v=202612270936"></script>
+<link rel="stylesheet" href="../fonts.css?v=202612270947">
+<link rel="stylesheet" href="../tokens.css?v=202612270947"><link rel="stylesheet" href="../components.css?v=202612270947">
+<script src="../app.js?v=202612270947"></script>
 <style>.proto-bar{display:none!important}</style>
 </head>
 <!-- S-CONNECT-02 · result of the connect flow.
@@ -121,7 +121,17 @@
 document.addEventListener('pd-ready', function () { if (PD.state === 'main') PD.seller.done('page'); });
 // 2026-12-15 tour QA (T5): a seller who already made a product is not sent to «افزودن اولین محصول»
 document.addEventListener('pd-ready', function () {
-  var b = document.querySelector('.dock [data-go^="s-products-01"]'); if (!b || !PD.seller.has('product')) return;
+  var b = document.querySelector('.dock [data-go^="s-products-01"]'); if (!b) return;
+  // 2026-12-27 owner: a NEW seller (no product yet, payments step not done) first goes to the «روش‌های پرداخت» tour step
+  // (the DigiPay intro), and only then to the first product
+  if (!PD.seller.has('product') && !PD.seller.has('pay')) {
+    var t0 = [].filter.call(b.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); })[0];
+    if (t0) t0.textContent = 'بریم سراغ روش\u200cهای پرداخت';
+    b.dataset.go = 's-account-05.html?src=signup';
+    var ic0 = b.querySelector('svg.ic'); if (ic0) ic0.outerHTML = PD.svg('card', 'ic-20');
+    return;
+  }
+  if (!PD.seller.has('product')) return;
   var t = [].filter.call(b.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); })[0];
   // 2026-12-16 full QA (Q37): with a product and no post yet the next step is the post pack, with its own icon (no «+»)
   var post = !PD.seller.has('post');
@@ -145,5 +155,5 @@ document.addEventListener('pd-ready', function () {
   if (step) { step.querySelector('.icon-chip').innerHTML = PD.svg('image', 'ic-20'); step.querySelector('.t-sm').textContent = 'پست‌هات منتظرن؛ هر کدوم که محصوله رو تیک بزن، عکس و کپشنش خودش میاد.'; }
 });
 </script>
-<link rel="stylesheet" href="../demo-menu.css?v=202612270936"><script src="../demo-menu.js?v=202612270936"></script></body>
+<link rel="stylesheet" href="../demo-menu.css?v=202612270947"><script src="../demo-menu.js?v=202612270947"></script></body>
 </html>
