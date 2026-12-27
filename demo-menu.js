@@ -48,13 +48,13 @@
 
   // the four states from the meeting (2×2): each jumps to its journey's start, storage clean
   btn('ریست کامل و شروع از ورود', true, authHref, true);
-  btn('۱ · فروشنده‌ی فعلی + دیجی‌پی دارد', false, S('s-home-01.html?reset=1&nb=digipay'));
-  btn('۲ · فروشنده‌ی فعلی + دیجی‌پی ندارد', false, S('s-home-01.html?reset=1&nb=digipay'));
+  btn('۱ · فروشنده‌ی فعلی + دیجی‌پی دارد', false, S('s-home-01.html?reset=1'));
+  btn('۲ · فروشنده‌ی فعلی + دیجی‌پی ندارد', false, S('s-home-01.html?reset=1'));
   btn('۳ · فروشنده‌ی جدید + دیجی‌پی دارد', false, S('s-auth-01.html?reset=1'));
   btn('۴ · فروشنده‌ی جدید + دیجی‌پی ندارد', false, S('s-auth-01.html?reset=1'));
 
   var note = document.createElement('p'); note.className = 'dm-note';
-  note.textContent = 'فعلی‌ها از خانه با نوتیف پاندا شروع می‌شوند؛ جدیدها از ورود با OTP. تفاوت دارد/ندارد در جواب شیت «دیجی‌پی دارید؟» نشان داده می‌شود.';
+  note.textContent = 'فعلی‌ها از خانه با بنر دیجی‌پی بالای پاندا شروع می‌شوند؛ جدیدها از ورود با OTP. تفاوت دارد/ندارد در جواب شیت «دیجی‌پی دارید؟» نشان داده می‌شود.';
   panel.appendChild(note);
 
   root.appendChild(handle); root.appendChild(panel);

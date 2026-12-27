@@ -197,6 +197,7 @@
       nb.style.maxWidth = Math.min(innerWidth - 32, 358) + 'px';
       if (L) { nb.style.left = '16px'; nb.style.right = 'auto'; } else { nb.style.right = '16px'; nb.style.left = 'auto'; }
       nb.style.top = Math.round(r.top + scrollY - nb.offsetHeight - 12) + 'px';
+      if (onHome) html.style.setProperty('--cp-nb-gap', Math.max(8, Math.round(nb.offsetHeight - 6)) + 'px');
       var b = nb.getBoundingClientRect(), tx = r.left + r.width / 2 - b.left;
       nb.style.setProperty('--tx', Math.round(Math.max(22, Math.min(b.width - 22, tx))) + 'px');
     }
@@ -209,7 +210,7 @@
     function nbTalk() { if (!still) { mini.P.classList.add('talk'); setTimeout(function () { mini.P.classList.remove('talk'); }, 1400); } }
     function nbShow(it) {
       nbFill(it); nbAt = Date.now(); nb.setAttribute('aria-live', 'polite');
-      nb.hidden = false; nbPlace(); void nb.offsetWidth; nb.classList.add('show');
+      nb.hidden = false; if (onHome) html.classList.add('cp-nb-on'); nbPlace(); void nb.offsetWidth; nb.classList.add('show');
       sess('nb-seen', '1'); nbTalk(); attnKick();
     }
     // the next notification in the SAME bubble: its content fades out and in (no transform with reduced motion), the bubble stays
@@ -220,6 +221,7 @@
     }
     function nbHide() {
       if (!nb || !nbCur) return; nbCur = null; clearTimeout(nbSwapT); nb.classList.remove('show', 'cp-nb-swap');
+      if (onHome) html.classList.remove('cp-nb-on');
       setTimeout(function () { if (!nbCur) nb.hidden = true; }, 240);
     }
     if (opt.notif && !PD.q.get('shot')) {

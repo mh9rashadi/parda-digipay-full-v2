@@ -1,0 +1,18 @@
+/* Non-dismissible Pay connection banner above the home panda (owner decision 2026-12-27).
+   Sample 1 («کارت شیشه‌ای پرومویی») WITHOUT the close (×) button. Shown during and after the maze.
+   Managed by ai/pay-banner.js; loaded by s-home-01.html only. */
+.bnr-host:empty{display:none}
+.bnr-card{position:relative;z-index:2;display:flex;align-items:center;gap:10px;padding:12px 14px;margin:0 0 8px;
+  border-radius:var(--pd-r-md);background:var(--pd-card-strong);border:1px solid var(--pd-line);
+  box-shadow:0 6px 20px rgb(28 18 31 / .07);transition:margin-bottom .22s ease}
+html.cp-nb-on .bnr-card{margin-bottom:var(--cp-nb-gap,48px)}
+@media (prefers-reduced-motion:reduce){.bnr-card{transition:none}}
+.bnr-chip{flex:none;width:38px;height:38px;border-radius:var(--pd-r-sm);display:grid;place-items:center;
+  background:#DFF7E4;color:#0F7A38}
+.bnr-chip svg{width:20px;height:20px}
+.bnr-grow{flex:1;min-width:0}
+.bnr-t{font:700 var(--pd-fs-sm)/1.5 var(--pd-font);color:var(--pd-text)}
+.bnr-d{font:400 var(--pd-fs-meta)/1.5 var(--pd-font);color:var(--pd-text-2)}
+.bnr-cta{flex:none;min-height:36px;padding:0 14px;border-radius:999px;display:inline-flex;align-items:center;
+  background:var(--pd-ink-950);color:#fff;font:700 var(--pd-fs-meta) var(--pd-font);text-decoration:none;white-space:nowrap}
+.bnr-cta:focus-visible{outline:2px solid var(--pd-primary);outline-offset:2px}

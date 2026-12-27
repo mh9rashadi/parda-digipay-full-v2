@@ -55,8 +55,8 @@
         { from: 'ai', text: 'یه خبر خوب: حالا خریدارهات می‌تونن با ترب‌پی قسطی بخرن و تو پولت رو یکجا می‌گیری. اتصالش ۲ دقیقه طول می‌کشه.',
           act: ['اتصال ترب‌پی', 's-torob-01.html', 0], chips: ['کارمزدش چقدره؟', 'بعداً'] }
       ] },
-    { id: 'digipay', kind: 'notif', icon: 'spark', chip: 'mint', title: 'دیجی‌پی', t: 155, at: '۰۸:۱۰', promo: true,   // 2026-12-27 owner: the panda notification IS the DigiPay touchpoint for existing sellers (unlike torob, it counts)
-      say: 'دیجی‌پی هم اومده، قسطی بفروش.', unread: true, count: true,
+    { id: 'digipay', kind: 'notif', icon: 'spark', chip: 'mint', title: 'دیجی‌پی', t: 155, at: '۰۸:۱۰', promo: true,   // 2026-12-27 owner: Pay connection notifs never show in the panda bubble; shown on the non-dismissible banner above the panda (ai/pay-banner.js)
+      say: 'دیجی‌پی هم اومده، قسطی بفروش.', unread: true, count: false,
       pri: 3, line: 'دیجی‌پی هم اومده، قسطی بفروش.', cta: 'اتصال دیجی‌پی', go: 's-account-05.html',
       msgs: [
         { from: 'ai', text: 'یه خبر خوب: حالا خریدارهات می‌تونن با دیجی‌پی قسطی بخرن و پولت رو کامل می‌گیری.',
@@ -146,7 +146,7 @@
      attention moves). 'urgent' = a clear crouch-and-spring toward the bubble + the bubble nudges, every 5 s;
      'gentle' = a soft lean and a glance up at the bubble, every 10 s. Reduced motion: both = the bubble's calm halo pulse only.
      One place for every type; an id not listed here is gentle. EDIT HERE. */
-  var URGENCY = { first: 'urgent', orders: 'urgent', stock: 'gentle', digipay: 'gentle' };
+  var URGENCY = { first: 'urgent', orders: 'urgent', stock: 'gentle' };   // 2026-12-27 owner: Pay connections (digipay/torob) live on the banner above the panda, not the bubble
   function urgency(id) { return URGENCY[id] || 'gentle'; }
   /* 2026-12-16 (owner): a tapped bubble goes into the home chat popup (ai/chat-popup.js, PDChat.notif): the seller «sends» that
      notification and the assistant answers what it means, what to do next and one action to the real page (PD.from, back = home).
