@@ -7,6 +7,7 @@
   box-shadow:0 2px 8px rgb(0 0 0/.35)}
 #demo-menu .dm-handle b{background:#111;color:#f5c400;padding:5px 2px;border-radius:4px}
 #demo-menu .dm-panel{position:fixed;left:10px;top:50%;transform:translateY(-50%);width:min(300px,82vw);
+  max-height:82vh;overflow:auto;overscroll-behavior:contain;
   background:#161616;color:#eee;border:1px solid #2e2e2e;border-radius:14px;padding:14px 14px 10px;
   box-shadow:0 12px 40px rgb(0 0 0/.5);font:400 13px/1.6 Vazirmatn,Estedad,Tahoma,sans-serif;display:none}
 #demo-menu.dm-open .dm-panel{display:block}

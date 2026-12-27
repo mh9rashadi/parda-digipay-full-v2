@@ -135,7 +135,10 @@
      Same set as the badge (unread, counted, not resolved; Torob promo left out), most urgent first (pri, then newest).
      Each item: line (short one-line text), cta (small action label), go (the REAL page that handles it). */
   function notifs() {
-    return list().filter(function (x) { return x.kind === 'notif' && x.unread && x.count && !x.resolved && x.go; })
+    var out = list().filter(function (x) { return x.kind === 'notif' && x.unread && x.count && !x.resolved && x.go; });
+    var nb = q.get('nb');   // 2026-12-27 demo: ?nb=<id> focuses the panda bubble on ONE notification (presenter jump)
+    if (nb) out = out.filter(function (x) { return x.id === nb; });
+    return out
       .sort(function (a, b) { return (a.pri || 9) - (b.pri || 9) || a.t - b.t; })
       .map(function (x) { return { id: x.id, line: x.line || x.say || x.title, cta: x.cta || 'دیدن', go: x.go, icon: x.icon, chip: x.chip, urg: urgency(x.id) }; });
   }
