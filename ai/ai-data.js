@@ -55,6 +55,13 @@
         { from: 'ai', text: 'یه خبر خوب: حالا خریدارهات می‌تونن با ترب‌پی قسطی بخرن و تو پولت رو یکجا می‌گیری. اتصالش ۲ دقیقه طول می‌کشه.',
           act: ['اتصال ترب‌پی', 's-torob-01.html', 0], chips: ['کارمزدش چقدره؟', 'بعداً'] }
       ] },
+    { id: 'digipay', kind: 'notif', icon: 'spark', chip: 'mint', title: 'دیجی‌پی', t: 155, at: '۰۸:۱۰', promo: true,   // 2026-12-27 owner: the panda notification IS the DigiPay touchpoint for existing sellers (unlike torob, it counts)
+      say: 'دیجی‌پی هم اومده، قسطی بفروش.', unread: true, count: true,
+      pri: 3, line: 'دیجی‌پی هم اومده، قسطی بفروش.', cta: 'اتصال دیجی‌پی', go: 's-account-05.html',
+      msgs: [
+        { from: 'ai', text: 'یه خبر خوب: حالا خریدارهات می‌تونن با دیجی‌پی قسطی بخرن و پولت رو کامل می‌گیری.',
+          act: ['اتصال دیجی‌پی', 's-account-05.html', 0], chips: ['کارمزدش چقدره؟', 'بعداً'] }
+      ] },
     { id: 'neworder', kind: 'notif', icon: 'cart', chip: 'sky', title: 'سفارش تازه: شال نخی بهاره', t: 260, at: '۱۰:۲۴', unread: false, count: true, go: 's-orders-02.html',
       msgs: [
         { from: 'ai', text: 'سفارش تازه داری 🎉 مریم احمدی «شال نخی بهاره» رو خرید، ۴۸۰٬۰۰۰ تومان. تا ' + PD.jdate(2) + ' وقت داری بفرستیش.',   // 2026-12-18 owner decision (dates): relative to today
@@ -136,7 +143,7 @@
      attention moves). 'urgent' = a clear crouch-and-spring toward the bubble + the bubble nudges, every 5 s;
      'gentle' = a soft lean and a glance up at the bubble, every 10 s. Reduced motion: both = the bubble's calm halo pulse only.
      One place for every type; an id not listed here is gentle. EDIT HERE. */
-  var URGENCY = { first: 'urgent', orders: 'urgent', stock: 'gentle' };
+  var URGENCY = { first: 'urgent', orders: 'urgent', stock: 'gentle', digipay: 'gentle' };
   function urgency(id) { return URGENCY[id] || 'gentle'; }
   /* 2026-12-16 (owner): a tapped bubble goes into the home chat popup (ai/chat-popup.js, PDChat.notif): the seller «sends» that
      notification and the assistant answers what it means, what to do next and one action to the real page (PD.from, back = home).
@@ -155,6 +162,8 @@
     if (id === 'stock') return { text: 'یعنی دو تا محصولت نزدیک تموم شدنه: از «کیف دوشی کوچک» ' + PD.fa(lowStock('kif')) + ' تا و از «کلاه بافت زمستانی» ' + PD.fa(lowStock('kolah')) + ' تا مونده. این هفته ۵ تا کیف فروختی، پس زودتر از بقیه تموم می‌شه.\n' +
       'اگه جنس داری، موجودی‌شون رو زیاد کن که سفارشی از دست نره.',
       act: ['افزایش موجودی', 's-products-01.html?sort=stock&stock=low', 1] };   // the products list, lowest stock first, stock sheet of both low products open
+    if (id === 'digipay') return { text: 'یعنی جنس‌هات رو قسطی هم می‌تونی بفروشی: خریدار مبلغ رو با دیجی‌پی در چهار قسط می‌پردازه و پول کامل فروشت مثل بقیهٔ سفارش‌ها تسویه می‌شه.\nاتصال از «روش‌های پرداخت» است؛ بعد از تأیید دیجی‌پی خودم روشنش می‌کنم.',
+      act: ['اتصال دیجی‌پی', 's-account-05.html', 1], chips: ['کارمزدش چقدره؟', 'بعداً'] };
     var m = t.msgs.filter(function (x) { return x.from === 'ai'; })[0]; if (!m) return null;
     var r = { text: m.text }; if (m.act) r.act = [m.act[0], m.act[1], 1]; else if (t.go) r.act = [t.cta || 'دیدن', t.go, 1];
     if (m.chips) r.chips = m.chips.slice(); return r;
@@ -172,11 +181,12 @@
     if (id === 'first') return PD.seller.has('ship');
     if (id === 'orders') return !!store.facts.lateShipped;
     if (id === 'stock') return Object.keys(LOW).every(function (k) { return lowStock(k) > LOW_MAX; });
+    if (id === 'digipay') return (PD.seller.get('digipay') || {}).st === 'connected';   // 2026-12-27: solved by connecting DigiPay
     return false;
   }
   function fact(k, v) { if (v === undefined) return store.facts[k]; store.facts[k] = v; save(); }
   // short line the chat adds once under an earlier notification exchange when that problem got solved (chat-popup.js)
-  var SOLVED = { first: 'اولین سفارشت ارسال شد؛ این اعلان بسته شد.', orders: 'سفارش دیرکرده ارسال شد؛ این اعلان بسته شد.', stock: 'موجودی محصول‌های رو به اتمام زیاد شد؛ این اعلان بسته شد.' };
+  var SOLVED = { first: 'اولین سفارشت ارسال شد؛ این اعلان بسته شد.', orders: 'سفارش دیرکرده ارسال شد؛ این اعلان بسته شد.', stock: 'موجودی محصول‌های رو به اتمام زیاد شد؛ این اعلان بسته شد.', digipay: 'دیجی‌پی وصل شد؛ این اعلان بسته شد.' };
   function solvedLine(id) { return solved(id) ? SOLVED[id] || '' : ''; }
   function markRead(id) { store.read[id] = 1; save(); }
   function resolve(id, on) { if (on === false) delete store.resolved[id]; else store.resolved[id] = 1; store.read[id] = 1; save(); }

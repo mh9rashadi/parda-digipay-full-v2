@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>پردا · کیف پول و تسویه</title>
-<link rel="stylesheet" href="../fonts.css?v=202612270050">
-<link rel="stylesheet" href="../tokens.css?v=202612270050"><link rel="stylesheet" href="../components.css?v=202612270050">
-<script src="../app.js?v=202612270050"></script>
+<link rel="stylesheet" href="../fonts.css?v=202612270907">
+<link rel="stylesheet" href="../tokens.css?v=202612270907"><link rel="stylesheet" href="../components.css?v=202612270907">
+<script src="../app.js?v=202612270907"></script>
 <script>// 2026-12-18 final review (#30): today's settlement request stays (pd-seller.payout, saved by «ثبت درخواست تسویه»): without an explicit ?state=
 // the wallet opens «requested» with that amount (Back / حساب من offered «درخواست تسویه» again with the full balance)
 (function () { var p = PD.seller.get('payout'); if (p && p.day === new Date().toDateString() && !PD.q.get('state') && PD.state === 'main') { PD.state = 'requested'; PD.q.set('amt', String(p.amt)); } })();</script>
@@ -260,5 +260,5 @@ document.addEventListener('pd-ready', function () {
   var bl = PD.seller.bankLine(), m = document.querySelector('#sheet-settle .radio-li .t-meta'); if (bl && bl.ok && m) m.textContent = bl.t.split('،').slice(1).join('،').trim() + '، تأییدشده';
 });
 </script>
-<link rel="stylesheet" href="../demo-menu.css?v=202612270050"><script src="../demo-menu.js?v=202612270050"></script></body>
+<link rel="stylesheet" href="../demo-menu.css?v=202612270907"><script src="../demo-menu.js?v=202612270907"></script></body>
 </html>

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>پردا · دیجی‌پی</title>
-<link rel="stylesheet" href="../fonts.css?v=202612270050">
-<link rel="stylesheet" href="../tokens.css?v=202612270050"><link rel="stylesheet" href="../components.css?v=202612270050">
-<script src="../app.js?v=202612270050"></script>
+<link rel="stylesheet" href="../fonts.css?v=202612270907">
+<link rel="stylesheet" href="../tokens.css?v=202612270907"><link rel="stylesheet" href="../components.css?v=202612270907">
+<script src="../app.js?v=202612270907"></script>
 <script>// Once connected (pd-seller.digipay), the page opens connected when no explicit ?state= is passed
 if (!PD.q.get('state') && PD.state === 'main' && (PD.seller.get('digipay') || {}).st === 'connected') PD.state = 'connected';</script>
 <style>.proto-bar{display:none!important}</style>
@@ -186,6 +186,11 @@ if (!PD.q.get('state') && PD.state === 'main' && (PD.seller.get('digipay') || {}
 document.addEventListener('pd-ready', function () {
   var $ = function (id) { return document.getElementById(id); };
 
+  // 2026-12-27: during a NEW seller's signup step, every «back to payment methods» link keeps the step alive
+  if (PD.q.get('src') === 'signup') document.querySelectorAll('a[href^="s-account-05.html"]').forEach(function (a) {
+    a.href += (a.href.indexOf('?') >= 0 ? '&' : '?') + 'src=signup';
+  });
+
   // --- yes / web / no: check the two fields, then loading → result state
   if ($('d-phone')) {
     var FA = '۰۱۲۳۴۵۶۷۸۹';
@@ -227,5 +232,5 @@ document.addEventListener('pd-ready', function () {
   if (offNo) offNo.addEventListener('click', function () { if (sw) sw.checked = true; PD.sheet('sheet-off', false); });
 });
 </script>
-<link rel="stylesheet" href="../demo-menu.css?v=202612270050"><script src="../demo-menu.js?v=202612270050"></script></body>
+<link rel="stylesheet" href="../demo-menu.css?v=202612270907"><script src="../demo-menu.js?v=202612270907"></script></body>
 </html>
